@@ -1,0 +1,83 @@
+<div class="characters-container">
+
+  <header class="header">
+    <div class="header-content">
+      <h1>Personajes de South Park</h1>
+      <div class="user-info">
+        <span>Hola, <strong>{{ username }}</strong></span>
+        <button (click)="logout()" class="btn-logout">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Buscador -->
+  <div class="search-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="searchCharacters()"
+        placeholder="Buscar personajes..."
+        class="search-input"
+      >
+      <button (click)="searchCharacters()" class="btn-search">🔍 Buscar</button>
+      <button (click)="searchTerm=''; loadCharacters()" class="btn-clear">🔄 Limpiar</button>
+    </div>
+  </div>
+
+  <!-- Mensaje de carga de pj -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando personajes...</p>
+  </div>
+
+  <!-- Mensaje de error :D -->
+  <div *ngIf="error" class="error-box">
+    ⚠️ {{ error }}
+  </div>
+
+  <!-- Lista de personajes -->
+  <div *ngIf="!loading && !error" class="characters-grid">
+    <div *ngFor="let character of characters" class="character-card">
+      <div class="character-header">
+        <h2>{{ character.name }}</h2>
+      </div>
+      <div class="character-body">
+        <div class="character-info">
+          <p><strong>Edad:</strong> {{ character.age || 'N/A' }}</p>
+          <p><strong>Sexo:</strong> {{ character.sex || 'N/A' }}</p>
+          <p><strong>Color de cabello:</strong> {{ character.hair_color || 'N/A' }}</p>
+          <p><strong>Ocupación:</strong> {{ character.occupation || 'N/A' }}</p>
+          <p><strong>Grado:</strong> {{ character.grade || 'N/A' }}</p>
+          <p><strong>Religión:</strong> {{ character.religion || 'N/A' }}</p>
+          <p><strong>Actor de voz:</strong> {{ character.voice_actor || 'N/A' }}</p>
+        </div>
+        <div class="character-episodes" *ngIf="character.episodes && character.episodes.length > 0">
+          <p><strong>Episodios:</strong> {{ character.episodes.length }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && characters.length === 0" class="no-results">
+    <p>😕 No se encontraron personajes</p>
+  </div>
+
+  <div *ngIf="!loading && !error && characters.length > 0" class="pagination">
+    <button 
+      (click)="previousPage()" 
+      [disabled]="currentPage === 1"
+      class="btn-page"
+    >
+      ← Anterior
+    </button>
+    <span class="page-info">Página {{ currentPage }} de {{ totalPages }}</span>
+    <button 
+      (click)="nextPage()" 
+      [disabled]="currentPage === totalPages"
+      class="btn-page"
+    >
+      Siguiente →
+    </button>
+  </div>
+</div>
